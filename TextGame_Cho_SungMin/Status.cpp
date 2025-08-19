@@ -104,10 +104,25 @@ void Status::UseHppotion()
         std::cout << "HP 포션이 없습니다.\n";
         return;
     }
+
     --p_Hppotion;
-    SetHp(GetHp() + 20);
-    std::cout << "HP +20 (현재 " << GetHp() << "), 남은 HP포션: " << p_Hppotion << "\n";
+
+    int current = GetHp();
+    int max = GetMaxHp();
+    int amount = 20; // 회복량
+
+    int newValue = current + amount;
+    if (newValue > max) {
+        int recovered = max - current;
+        SetHp(max);
+        std::cout << "HP +" << recovered << " (최대치 도달: " << max << "), 남은 HP포션: " << p_Hppotion << "\n";
+    }
+    else {
+        SetHp(newValue);
+        std::cout << "HP +" << amount << " (현재 " << GetHp() << "), 남은 HP포션: " << p_Hppotion << "\n";
+    }
 }
+
 
 void Status::UseMppotion()
 {
@@ -116,9 +131,23 @@ void Status::UseMppotion()
         std::cout << "MP 포션이 없습니다.\n";
         return;
     }
+
     --p_Mppotion;
-    SetMp(GetMp() + 20);
-    std::cout << "MP +20 (현재 " << GetMp() << "), 남은 MP포션: " << p_Mppotion << "\n";
+
+    int current = GetMp();
+    int max = GetMaxMp();
+    int amount = 20; // 회복량
+
+    int newValue = current + amount;
+    if (newValue > max) {
+        int recovered = max - current; // 실제 회복된 양
+        SetMp(max);
+        std::cout << "MP +" << recovered << " (최대치 도달: " << max << "), 남은 MP포션: " << p_Mppotion << "\n";
+    }
+    else {
+        SetMp(newValue);
+        std::cout << "MP +" << amount << " (현재 " << GetMp() << "), 남은 MP포션: " << p_Mppotion << "\n";
+    }
 }
 
 void Status::HpLevelup()
